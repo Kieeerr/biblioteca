@@ -1,0 +1,57 @@
+<div class="container">
+  <div class="header">
+    <h1>📚 Gestión de Libros</h1>
+    <button class="btn btn-primary" (click)="abrirFormulario()">+ Agregar Libro</button>
+  </div>
+
+  @if (error()) {
+    <div class="error-message">{{ error() }}</div>
+  }
+
+  @if (cargando()) {
+    <div class="loading">Cargando libros...</div>
+  } @else {
+    @if (libros().length === 0) {
+      <div class="empty-state">
+        <p>No hay libros en la biblioteca</p>
+        <button class="btn btn-primary" (click)="abrirFormulario()">Agregar el primer libro</button>
+      </div>
+    } @else {
+      <table class="libros-table">
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Género</th>
+            <th>Fecha Publicación</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (libro of libros(); track libro.libroID) {
+            <tr>
+              <td>{{ libro.titulo }}</td>
+              <td>{{ libro.autor }}</td>
+              <td>{{ libro.genero }}</td>
+              <td>{{ libro.fechaPublicacion }}</td>
+              <td>${{ libro.precio.toFixed(2) }}</td>
+              <td class="acciones">
+                <button class="btn btn-secondary" (click)="editarLibro(libro)">Editar</button>
+                <button class="btn btn-danger" (click)="eliminarLibro(libro.libroID)">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  }
+
+  @if (mostrarFormulario()) {
+    <app-formulario-libro 
+      [libro]="libroSeleccionado()"
+      (libroGuardado)="onLibroGuardado($event)"
+      (cerrar)="cerrarFormulario()">
+    </app-formulario-libro>
+  }
+</div>
